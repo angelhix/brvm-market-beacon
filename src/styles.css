@@ -38,6 +38,10 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
+  --color-gain: var(--gain);
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Manrope', sans-serif;
+  --animate-marquee: marquee 50s linear infinite;
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -74,17 +78,18 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.98 0.012 90);
+  --foreground: oklch(0.2 0.03 160);
+  --gain: oklch(0.6 0.16 150);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.62 0.17 45);
+  --primary-foreground: oklch(0.99 0.01 90);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
+  --muted: oklch(0.94 0.02 90);
   --muted-foreground: oklch(0.554 0.046 257.417);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
@@ -153,3 +158,6 @@
     color: var(--color-foreground);
   }
 }
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.dark { --gain: oklch(0.7 0.16 150); }
