@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { txQuery, useTransactions } from "@/hooks/use-transactions";
 import { computePortfolio } from "@/lib/portfolio";
+import { useDemo } from "@/hooks/demo-context";
 import { fcfa, pct } from "@/lib/market";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Tableau de bord — Kora Bourse" }, { name: "description", content: "Vue d'ensemble de ton portefeuille BRVM." }] }),
+  head: () => ({ meta: [{ title: "Tableau de bord — Kora Bourse" }, { name: "description", content: "Vue d'ensemble de ton portefeuille BRVM." }, { property: "og:title", content: "Tableau de bord — Kora Bourse" }, { property: "og:description", content: "Suivi de portefeuille BRVM avec Kora Bourse." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(txQuery),
   component: Dashboard,
 });
@@ -13,7 +14,8 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: "ga
   return <div className="rounded-2xl border border-border bg-card p-5"><p className="text-sm text-muted-foreground">{label}</p><p className={`mt-2 font-display text-2xl font-bold ${tone === "gain" ? "text-gain" : tone === "loss" ? "text-destructive" : ""}`}>{value}</p></div>;
 }
 
-function Dashboard() {
+export function Dashboard() {
+  const demo = useDemo();
   const p = computePortfolio(useTransactions());
   const tone = (n: number) => (n > 0 ? "gain" : n < 0 ? "loss" : undefined);
   const top = [...p.positions].sort((a, b) => b.gain / b.cost - a.gain / a.cost).slice(0, 5);
@@ -23,7 +25,7 @@ function Dashboard() {
       {p.positions.length === 0 && p.cash === 0 ? (
         <div className="rounded-3xl border border-dashed border-border p-10 text-center">
           <p className="text-muted-foreground">Aucune opération pour l'instant.</p>
-          <Link to="/transactions" className="mt-4 inline-block rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground">Ajouter ma première opération</Link>
+          <Link to={demo ? "/demo/transactions" : "/transactions"} className="mt-4 inline-block rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground">Ajouter ma première opération</Link>
         </div>
       ) : (<>
         <div className="grid gap-4 md:grid-cols-3">

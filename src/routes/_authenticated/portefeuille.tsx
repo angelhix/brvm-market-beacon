@@ -4,12 +4,12 @@ import { computePortfolio } from "@/lib/portfolio";
 import { fcfa, pct, priceOf } from "@/lib/market";
 
 export const Route = createFileRoute("/_authenticated/portefeuille")({
-  head: () => ({ meta: [{ title: "Portefeuille — Kora Bourse" }, { name: "description", content: "Tes positions BRVM et leur performance." }] }),
+  head: () => ({ meta: [{ title: "Portefeuille — Kora Bourse" }, { name: "description", content: "Tes positions BRVM et leur performance." }, { property: "og:title", content: "Portefeuille — Kora Bourse" }, { property: "og:description", content: "Suivi de portefeuille BRVM avec Kora Bourse." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(txQuery),
   component: Portfolio,
 });
 
-function Portfolio() {
+export function Portfolio() {
   const p = computePortfolio(useTransactions());
   return (
     <div>
