@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { TrendingUp, ShieldCheck, PieChart, Coins, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -35,7 +35,7 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <span className="font-display text-xl font-bold">kora<span className="text-primary">.</span>bourse</span>
-        <a href="#start" className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Commencer</a>
+        <nav className="flex gap-3"><Link to="/marche" className="px-3 py-2 text-sm">Marché</Link><Link to="/auth" className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Connexion</Link></nav>
       </header>
 
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-12 text-center">
@@ -46,7 +46,7 @@ function Index() {
           Les applis de courtage mélangent cash et actions. Kora Bourse isole tes titres BRVM et calcule ce qu'ils te rapportent vraiment.
         </p>
         <div className="mt-8 flex justify-center gap-3">
-          <a id="start" href="#" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Calculer ma rentabilité <ArrowRight size={18} /></a>
+          <Link to="/auth" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Calculer ma rentabilité <ArrowRight size={18} /></Link>
           <a href="#etapes" className="rounded-full border border-border px-6 py-3 font-semibold">Comment ça marche</a>
         </div>
         <div className="mx-auto mt-14 grid max-w-4xl gap-4 rounded-3xl border border-border bg-card p-6 text-left shadow-xl md:grid-cols-3">
@@ -108,7 +108,7 @@ function Index() {
         <div className="rounded-3xl bg-primary p-12 text-center text-primary-foreground">
           <h2 className="font-display text-4xl font-bold">Arrête de deviner.</h2>
           <p className="mt-3 opacity-90">Gratuit pour commencer, sans carte bancaire.</p>
-          <a href="#" className="mt-6 inline-block rounded-full bg-background px-6 py-3 font-semibold text-foreground">Créer mon compte</a>
+          <Link to="/auth" className="mt-6 inline-block rounded-full bg-background px-6 py-3 font-semibold text-foreground">Créer mon compte</Link>
         </div>
       </section>
 
