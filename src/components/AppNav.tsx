@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 
 const links = [
   { to: "/dashboard", label: "Tableau de bord" },
@@ -36,7 +37,7 @@ export function AppNav() {
         {signedIn ? (
           <button onClick={signOut} className="rounded-full border border-border px-4 py-1.5 text-sm">Déconnexion</button>
         ) : (
-          <Link to="/auth" className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">Connexion</Link>
+          <div className="flex gap-2"><Button variant="outline" asChild><Link to="/demo/dashboard">Démo</Link></Button><Link to="/auth" className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground">Connexion</Link></div>
         )}
       </div>
     </header>

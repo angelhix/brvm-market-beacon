@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { TrendingUp, ShieldCheck, PieChart, Coins, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,7 +48,7 @@ function Index() {
         </p>
         <div className="mt-8 flex justify-center gap-3">
           <Link to="/auth" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Calculer ma rentabilité <ArrowRight size={18} /></Link>
-          <a href="#etapes" className="rounded-full border border-border px-6 py-3 font-semibold">Comment ça marche</a>
+          <Button asChild variant="outline" className="h-auto rounded-full px-6 py-3"><Link to="/demo/dashboard">Voir la démo</Link></Button>
         </div>
         <div className="mx-auto mt-14 grid max-w-4xl gap-4 rounded-3xl border border-border bg-card p-6 text-left shadow-xl md:grid-cols-3">
           {[["Valeur du portefeuille", "4 812 500 FCFA", ""], ["Gain total", "+612 340 FCFA", "text-gain"], ["Rendement annualisé", "+11,8 %", "text-gain"]].map(([l, v, c]) => (
