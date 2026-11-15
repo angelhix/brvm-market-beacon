@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Public demo routes reuse portfolio views with a dedicated query cache and browser-only transaction storage; never bypass the protected account gate or write demo data to Cloud.

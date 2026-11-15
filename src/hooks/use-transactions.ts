@@ -1,5 +1,11 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useDemo } from "./demo-context";
+import { readDemoTransactions } from "@/lib/demo";
+export const demoTxQuery = queryOptions({
+  queryKey: ["demo-transactions"],
+  queryFn: async () => readDemoTransactions(),
+});
 export const txQuery = queryOptions({
   queryKey: ["transactions"],
   queryFn: async () => {
@@ -8,4 +14,7 @@ export const txQuery = queryOptions({
     return data;
   },
 });
-export const useTransactions = () => useSuspenseQuery(txQuery).data;
+export const useTransactions = () => {
+  const demo = useDemo();
+  return useSuspenseQuery(demo ? demoTxQuery : txQuery).data;
+};
