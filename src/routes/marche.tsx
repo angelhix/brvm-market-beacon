@@ -9,6 +9,8 @@ export const Route = createFileRoute("/marche")({
     { name: "description", content: "Cours et variations des sociétés cotées à la BRVM." },
     { property: "og:title", content: "Cours du marché BRVM — Kora Bourse" },
     { property: "og:description", content: "Toutes les valeurs de la BRVM, par secteur." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Market,
 });

@@ -12,10 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DemoRouteRouteImport } from './routes/demo/route'
 import { Route as MarcheRouteImport } from './routes/marche'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedPortefeuilleRouteImport } from './routes/_authenticated/portefeuille'
 import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authenticated/transactions'
+import { Route as DemoDashboardRouteImport } from './routes/demo/dashboard'
+import { Route as DemoPortefeuilleRouteImport } from './routes/demo/portefeuille'
+import { Route as DemoTransactionsRouteImport } from './routes/demo/transactions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,6 +33,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRouteRoute = DemoRouteRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarcheRoute = MarcheRouteImport.update({
@@ -53,54 +62,104 @@ const AuthenticatedTransactionsRoute =
     path: '/transactions',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const DemoDashboardRoute = DemoDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoPortefeuilleRoute = DemoPortefeuilleRouteImport.update({
+  id: '/portefeuille',
+  path: '/portefeuille',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoTransactionsRoute = DemoTransactionsRouteImport.update({
+  id: '/transactions',
+  path: '/transactions',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/demo': typeof DemoRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/marche': typeof MarcheRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portefeuille': typeof AuthenticatedPortefeuilleRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
+  '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/portefeuille': typeof DemoPortefeuilleRoute
+  '/demo/transactions': typeof DemoTransactionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/demo': typeof DemoRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/marche': typeof MarcheRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portefeuille': typeof AuthenticatedPortefeuilleRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
+  '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/portefeuille': typeof DemoPortefeuilleRoute
+  '/demo/transactions': typeof DemoTransactionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/demo': typeof DemoRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/marche': typeof MarcheRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/portefeuille': typeof AuthenticatedPortefeuilleRoute
   '/_authenticated/transactions': typeof AuthenticatedTransactionsRoute
+  '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/portefeuille': typeof DemoPortefeuilleRoute
+  '/demo/transactions': typeof DemoTransactionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/marche' | '/dashboard' | '/portefeuille' | '/transactions'
+    | '/'
+    | '/demo'
+    | '/auth'
+    | '/marche'
+    | '/dashboard'
+    | '/portefeuille'
+    | '/transactions'
+    | '/demo/dashboard'
+    | '/demo/portefeuille'
+    | '/demo/transactions'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/auth' | '/marche' | '/dashboard' | '/portefeuille' | '/transactions'
+    | '/'
+    | '/demo'
+    | '/auth'
+    | '/marche'
+    | '/dashboard'
+    | '/portefeuille'
+    | '/transactions'
+    | '/demo/dashboard'
+    | '/demo/portefeuille'
+    | '/demo/transactions'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/demo'
     | '/auth'
     | '/marche'
     | '/_authenticated/dashboard'
     | '/_authenticated/portefeuille'
     | '/_authenticated/transactions'
+    | '/demo/dashboard'
+    | '/demo/portefeuille'
+    | '/demo/transactions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  DemoRouteRoute: typeof DemoRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   MarcheRoute: typeof MarcheRoute
 }
@@ -126,6 +185,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marche': {
@@ -156,6 +222,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTransactionsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/demo/dashboard': {
+      id: '/demo/dashboard'
+      path: '/dashboard'
+      fullPath: '/demo/dashboard'
+      preLoaderRoute: typeof DemoDashboardRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/demo/portefeuille': {
+      id: '/demo/portefeuille'
+      path: '/portefeuille'
+      fullPath: '/demo/portefeuille'
+      preLoaderRoute: typeof DemoPortefeuilleRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/demo/transactions': {
+      id: '/demo/transactions'
+      path: '/transactions'
+      fullPath: '/demo/transactions'
+      preLoaderRoute: typeof DemoTransactionsRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
   }
 }
 
@@ -174,9 +261,26 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface DemoRouteRouteChildren {
+  DemoDashboardRoute: typeof DemoDashboardRoute
+  DemoPortefeuilleRoute: typeof DemoPortefeuilleRoute
+  DemoTransactionsRoute: typeof DemoTransactionsRoute
+}
+
+const DemoRouteRouteChildren: DemoRouteRouteChildren = {
+  DemoDashboardRoute: DemoDashboardRoute,
+  DemoPortefeuilleRoute: DemoPortefeuilleRoute,
+  DemoTransactionsRoute: DemoTransactionsRoute,
+}
+
+const DemoRouteRouteWithChildren = DemoRouteRoute._addFileChildren(
+  DemoRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  DemoRouteRoute: DemoRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   MarcheRoute: MarcheRoute,
 }
