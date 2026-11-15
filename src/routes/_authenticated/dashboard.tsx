@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
 });
 
-function Stat({ label, value, tone }: { label: string; value: string; tone?: "gain" | "loss" }) {
+function Stat({ label, value, tone }: { label: string; value: string; tone?: "gain" | "loss" | undefined }) {
   return <div className="rounded-2xl border border-border bg-card p-5"><p className="text-sm text-muted-foreground">{label}</p><p className={`mt-2 font-display text-2xl font-bold ${tone === "gain" ? "text-gain" : tone === "loss" ? "text-destructive" : ""}`}>{value}</p></div>;
 }
 
