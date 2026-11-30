@@ -8,6 +8,20 @@
       "when": 1794700775358,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796036079749,
+      "tag": "0001_shared_portfolios_and_purchase_approvals",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796036201439,
+      "tag": "0002_portfolio_invitation_links",
+      "breakpoints": true
     }
   ]
 }

@@ -13,12 +13,18 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DemoRouteRouteImport } from './routes/demo/route'
+import { Route as InvitationRouteImport } from './routes/invitation'
 import { Route as MarcheRouteImport } from './routes/marche'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedPortefeuilleRouteImport } from './routes/_authenticated/portefeuille'
+import { Route as AuthenticatedPortefeuillesRouteImport } from './routes/_authenticated/portefeuilles'
+import { Route as AuthenticatedPropositionsRouteImport } from './routes/_authenticated/propositions'
 import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authenticated/transactions'
 import { Route as DemoDashboardRouteImport } from './routes/demo/dashboard'
+import { Route as DemoInvitationRouteImport } from './routes/demo/invitation'
 import { Route as DemoPortefeuilleRouteImport } from './routes/demo/portefeuille'
+import { Route as DemoPortefeuillesRouteImport } from './routes/demo/portefeuilles'
+import { Route as DemoPropositionsRouteImport } from './routes/demo/propositions'
 import { Route as DemoTransactionsRouteImport } from './routes/demo/transactions'
 
 const IndexRoute = IndexRouteImport.update({
@@ -40,6 +46,11 @@ const DemoRouteRoute = DemoRouteRouteImport.update({
   path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvitationRoute = InvitationRouteImport.update({
+  id: '/invitation',
+  path: '/invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarcheRoute = MarcheRouteImport.update({
   id: '/marche',
   path: '/marche',
@@ -56,6 +67,18 @@ const AuthenticatedPortefeuilleRoute =
     path: '/portefeuille',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPortefeuillesRoute =
+  AuthenticatedPortefeuillesRouteImport.update({
+    id: '/portefeuilles',
+    path: '/portefeuilles',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPropositionsRoute =
+  AuthenticatedPropositionsRouteImport.update({
+    id: '/propositions',
+    path: '/propositions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTransactionsRoute =
   AuthenticatedTransactionsRouteImport.update({
     id: '/transactions',
@@ -67,9 +90,24 @@ const DemoDashboardRoute = DemoDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => DemoRouteRoute,
 } as any)
+const DemoInvitationRoute = DemoInvitationRouteImport.update({
+  id: '/invitation',
+  path: '/invitation',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
 const DemoPortefeuilleRoute = DemoPortefeuilleRouteImport.update({
   id: '/portefeuille',
   path: '/portefeuille',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoPortefeuillesRoute = DemoPortefeuillesRouteImport.update({
+  id: '/portefeuilles',
+  path: '/portefeuilles',
+  getParentRoute: () => DemoRouteRoute,
+} as any)
+const DemoPropositionsRoute = DemoPropositionsRouteImport.update({
+  id: '/propositions',
+  path: '/propositions',
   getParentRoute: () => DemoRouteRoute,
 } as any)
 const DemoTransactionsRoute = DemoTransactionsRouteImport.update({
@@ -82,24 +120,36 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo': typeof DemoRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/invitation': typeof InvitationRoute
   '/marche': typeof MarcheRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portefeuille': typeof AuthenticatedPortefeuilleRoute
+  '/portefeuilles': typeof AuthenticatedPortefeuillesRoute
+  '/propositions': typeof AuthenticatedPropositionsRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
   '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/invitation': typeof DemoInvitationRoute
   '/demo/portefeuille': typeof DemoPortefeuilleRoute
+  '/demo/portefeuilles': typeof DemoPortefeuillesRoute
+  '/demo/propositions': typeof DemoPropositionsRoute
   '/demo/transactions': typeof DemoTransactionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo': typeof DemoRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/invitation': typeof InvitationRoute
   '/marche': typeof MarcheRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portefeuille': typeof AuthenticatedPortefeuilleRoute
+  '/portefeuilles': typeof AuthenticatedPortefeuillesRoute
+  '/propositions': typeof AuthenticatedPropositionsRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
   '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/invitation': typeof DemoInvitationRoute
   '/demo/portefeuille': typeof DemoPortefeuilleRoute
+  '/demo/portefeuilles': typeof DemoPortefeuillesRoute
+  '/demo/propositions': typeof DemoPropositionsRoute
   '/demo/transactions': typeof DemoTransactionsRoute
 }
 export interface FileRoutesById {
@@ -108,12 +158,18 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/demo': typeof DemoRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/invitation': typeof InvitationRoute
   '/marche': typeof MarcheRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/portefeuille': typeof AuthenticatedPortefeuilleRoute
+  '/_authenticated/portefeuilles': typeof AuthenticatedPortefeuillesRoute
+  '/_authenticated/propositions': typeof AuthenticatedPropositionsRoute
   '/_authenticated/transactions': typeof AuthenticatedTransactionsRoute
   '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/invitation': typeof DemoInvitationRoute
   '/demo/portefeuille': typeof DemoPortefeuilleRoute
+  '/demo/portefeuilles': typeof DemoPortefeuillesRoute
+  '/demo/propositions': typeof DemoPropositionsRoute
   '/demo/transactions': typeof DemoTransactionsRoute
 }
 export interface FileRouteTypes {
@@ -122,24 +178,36 @@ export interface FileRouteTypes {
     | '/'
     | '/demo'
     | '/auth'
+    | '/invitation'
     | '/marche'
     | '/dashboard'
     | '/portefeuille'
+    | '/portefeuilles'
+    | '/propositions'
     | '/transactions'
     | '/demo/dashboard'
+    | '/demo/invitation'
     | '/demo/portefeuille'
+    | '/demo/portefeuilles'
+    | '/demo/propositions'
     | '/demo/transactions'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/demo'
     | '/auth'
+    | '/invitation'
     | '/marche'
     | '/dashboard'
     | '/portefeuille'
+    | '/portefeuilles'
+    | '/propositions'
     | '/transactions'
     | '/demo/dashboard'
+    | '/demo/invitation'
     | '/demo/portefeuille'
+    | '/demo/portefeuilles'
+    | '/demo/propositions'
     | '/demo/transactions'
   id:
     | '__root__'
@@ -147,12 +215,18 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/demo'
     | '/auth'
+    | '/invitation'
     | '/marche'
     | '/_authenticated/dashboard'
     | '/_authenticated/portefeuille'
+    | '/_authenticated/portefeuilles'
+    | '/_authenticated/propositions'
     | '/_authenticated/transactions'
     | '/demo/dashboard'
+    | '/demo/invitation'
     | '/demo/portefeuille'
+    | '/demo/portefeuilles'
+    | '/demo/propositions'
     | '/demo/transactions'
   fileRoutesById: FileRoutesById
 }
@@ -161,6 +235,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   DemoRouteRoute: typeof DemoRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  InvitationRoute: typeof InvitationRoute
   MarcheRoute: typeof MarcheRoute
 }
 
@@ -194,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invitation': {
+      id: '/invitation'
+      path: '/invitation'
+      fullPath: '/invitation'
+      preLoaderRoute: typeof InvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/marche': {
       id: '/marche'
       path: '/marche'
@@ -215,6 +297,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortefeuilleRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/portefeuilles': {
+      id: '/_authenticated/portefeuilles'
+      path: '/portefeuilles'
+      fullPath: '/portefeuilles'
+      preLoaderRoute: typeof AuthenticatedPortefeuillesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/propositions': {
+      id: '/_authenticated/propositions'
+      path: '/propositions'
+      fullPath: '/propositions'
+      preLoaderRoute: typeof AuthenticatedPropositionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/transactions': {
       id: '/_authenticated/transactions'
       path: '/transactions'
@@ -229,11 +325,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoDashboardRouteImport
       parentRoute: typeof DemoRouteRoute
     }
+    '/demo/invitation': {
+      id: '/demo/invitation'
+      path: '/invitation'
+      fullPath: '/demo/invitation'
+      preLoaderRoute: typeof DemoInvitationRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
     '/demo/portefeuille': {
       id: '/demo/portefeuille'
       path: '/portefeuille'
       fullPath: '/demo/portefeuille'
       preLoaderRoute: typeof DemoPortefeuilleRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/demo/portefeuilles': {
+      id: '/demo/portefeuilles'
+      path: '/portefeuilles'
+      fullPath: '/demo/portefeuilles'
+      preLoaderRoute: typeof DemoPortefeuillesRouteImport
+      parentRoute: typeof DemoRouteRoute
+    }
+    '/demo/propositions': {
+      id: '/demo/propositions'
+      path: '/propositions'
+      fullPath: '/demo/propositions'
+      preLoaderRoute: typeof DemoPropositionsRouteImport
       parentRoute: typeof DemoRouteRoute
     }
     '/demo/transactions': {
@@ -249,12 +366,16 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedPortefeuilleRoute: typeof AuthenticatedPortefeuilleRoute
+  AuthenticatedPortefeuillesRoute: typeof AuthenticatedPortefeuillesRoute
+  AuthenticatedPropositionsRoute: typeof AuthenticatedPropositionsRoute
   AuthenticatedTransactionsRoute: typeof AuthenticatedTransactionsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedPortefeuilleRoute: AuthenticatedPortefeuilleRoute,
+  AuthenticatedPortefeuillesRoute: AuthenticatedPortefeuillesRoute,
+  AuthenticatedPropositionsRoute: AuthenticatedPropositionsRoute,
   AuthenticatedTransactionsRoute: AuthenticatedTransactionsRoute,
 }
 
@@ -263,13 +384,19 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface DemoRouteRouteChildren {
   DemoDashboardRoute: typeof DemoDashboardRoute
+  DemoInvitationRoute: typeof DemoInvitationRoute
   DemoPortefeuilleRoute: typeof DemoPortefeuilleRoute
+  DemoPortefeuillesRoute: typeof DemoPortefeuillesRoute
+  DemoPropositionsRoute: typeof DemoPropositionsRoute
   DemoTransactionsRoute: typeof DemoTransactionsRoute
 }
 
 const DemoRouteRouteChildren: DemoRouteRouteChildren = {
   DemoDashboardRoute: DemoDashboardRoute,
+  DemoInvitationRoute: DemoInvitationRoute,
   DemoPortefeuilleRoute: DemoPortefeuilleRoute,
+  DemoPortefeuillesRoute: DemoPortefeuillesRoute,
+  DemoPropositionsRoute: DemoPropositionsRoute,
   DemoTransactionsRoute: DemoTransactionsRoute,
 }
 
@@ -282,6 +409,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   DemoRouteRoute: DemoRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  InvitationRoute: InvitationRoute,
   MarcheRoute: MarcheRoute,
 }
 export const routeTree = rootRouteImport

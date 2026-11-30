@@ -14,51 +14,373 @@ export type Database = {
   }
   public: {
     Tables: {
+      portfolio_invitations: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          invited_by: string
+          portfolio_id: string
+          token: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invited_by: string
+          portfolio_id: string
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string
+          portfolio_id?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_invitations_portfolio_id_fkey"
+            columns: ["portfolio_id"]
+            isOneToOne: false
+            referencedRelation: "portfolios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portfolio_members: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          portfolio_id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          id?: string
+          portfolio_id: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          portfolio_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_members_portfolio_id_fkey"
+            columns: ["portfolio_id"]
+            isOneToOne: false
+            referencedRelation: "portfolios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portfolios: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      proposal_approvals: {
+        Row: {
+          created_at: string
+          proposal_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          proposal_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          proposal_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposal_approvals_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_proposals: {
+        Row: {
+          created_at: string
+          description: string
+          executed_at: string | null
+          fees: number
+          id: string
+          portfolio_id: string
+          proposed_by: string
+          purchase_price: number
+          quantity: number
+          status: string
+          symbol: string
+          target_price: number
+          trade_date: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          executed_at?: string | null
+          fees?: number
+          id?: string
+          portfolio_id: string
+          proposed_by: string
+          purchase_price: number
+          quantity: number
+          status?: string
+          symbol: string
+          target_price: number
+          trade_date?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          executed_at?: string | null
+          fees?: number
+          id?: string
+          portfolio_id?: string
+          proposed_by?: string
+          purchase_price?: number
+          quantity?: number
+          status?: string
+          symbol?: string
+          target_price?: number
+          trade_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_proposals_portfolio_id_fkey"
+            columns: ["portfolio_id"]
+            isOneToOne: false
+            referencedRelation: "portfolios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transactions: {
         Row: {
           amount: number
           created_at: string
+          description: string
           fees: number
           id: string
           kind: string
+          portfolio_id: string | null
           price: number
           quantity: number
           symbol: string | null
+          target_price: number
           trade_date: string
           user_id: string
         }
         Insert: {
           amount?: number
           created_at?: string
+          description?: string
           fees?: number
           id?: string
           kind: string
+          portfolio_id?: string | null
           price?: number
           quantity?: number
           symbol?: string | null
+          target_price?: number
           trade_date?: string
           user_id?: string
         }
         Update: {
           amount?: number
           created_at?: string
+          description?: string
           fees?: number
           id?: string
           kind?: string
+          portfolio_id?: string | null
           price?: number
           quantity?: number
           symbol?: string | null
+          target_price?: number
           trade_date?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "transactions_portfolio_id_fkey"
+            columns: ["portfolio_id"]
+            isOneToOne: false
+            referencedRelation: "portfolios"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      accept_portfolio_invitation: {
+        Args: { _token: string }
+        Returns: {
+          created_at: string
+          email: string
+          id: string
+          portfolio_id: string
+          role: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "portfolio_members"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      add_portfolio_member: {
+        Args: { _email: string; _portfolio_id: string }
+        Returns: {
+          created_at: string
+          email: string
+          id: string
+          portfolio_id: string
+          role: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "portfolio_members"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      approve_purchase_proposal: {
+        Args: { _proposal_id: string }
+        Returns: {
+          created_at: string
+          description: string
+          executed_at: string | null
+          fees: number
+          id: string
+          portfolio_id: string
+          proposed_by: string
+          purchase_price: number
+          quantity: number
+          status: string
+          symbol: string
+          target_price: number
+          trade_date: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "purchase_proposals"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_portfolio: {
+        Args: { _name: string }
+        Returns: {
+          created_at: string
+          created_by: string
+          id: string
+          name: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "portfolios"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_portfolio_invitation: {
+        Args: { _portfolio_id: string }
+        Returns: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          invited_by: string
+          portfolio_id: string
+          token: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "portfolio_invitations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_purchase_proposal: {
+        Args: {
+          _description: string
+          _fees: number
+          _portfolio_id: string
+          _purchase_price: number
+          _quantity: number
+          _symbol: string
+          _target_price: number
+          _trade_date: string
+        }
+        Returns: {
+          created_at: string
+          description: string
+          executed_at: string | null
+          fees: number
+          id: string
+          portfolio_id: string
+          proposed_by: string
+          purchase_price: number
+          quantity: number
+          status: string
+          symbol: string
+          target_price: number
+          trade_date: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "purchase_proposals"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      is_portfolio_member: { Args: { _portfolio_id: string }; Returns: boolean }
+      is_portfolio_owner: { Args: { _portfolio_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

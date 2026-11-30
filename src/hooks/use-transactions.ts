@@ -2,6 +2,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useDemo } from "./demo-context";
 import { readDemoTransactions, type DemoTransaction } from "@/lib/demo";
+import { usePortfolios } from "./use-portfolios";
 export const demoTxQuery = queryOptions({
   queryKey: ["demo-transactions"],
   queryFn: async () => readDemoTransactions(),
@@ -16,5 +17,7 @@ export const txQuery = queryOptions({
 });
 export const useTransactions = () => {
   const demo = useDemo();
-  return useSuspenseQuery(demo ? demoTxQuery : txQuery).data;
+  const { selectedPortfolioId } = usePortfolios();
+  const transactions = useSuspenseQuery(demo ? demoTxQuery : txQuery).data;
+  return transactions.filter((t) => t.portfolio_id === selectedPortfolioId);
 };
