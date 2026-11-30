@@ -5,9 +5,10 @@ import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    next: typeof search.next === "string" && search.next.startsWith("/") && !search.next.startsWith("//") ? search.next : "/dashboard",
-  }),
+  validateSearch: (search: Record<string, unknown>) =>
+    typeof search["next"] === "string" && search["next"].startsWith("/") && !search["next"].startsWith("//")
+      ? { next: search["next"] }
+      : {},
   head: () => ({ meta: [
     { title: "Connexion — Kora Bourse" },
     { name: "description", content: "Connecte-toi ou crée ton compte Kora Bourse." },

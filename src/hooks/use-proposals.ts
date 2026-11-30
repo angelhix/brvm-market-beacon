@@ -17,7 +17,7 @@ export const proposalsQuery = queryOptions({
 });
 export const demoProposalsQuery = queryOptions({
   queryKey: ["demo-purchase-proposals"],
-  queryFn: async (): Promise<DemoProposal[]> => readDemoProposals(),
+  queryFn: async (): Promise<PurchaseProposal[]> => readDemoProposals(),
 });
 export const approvalsQuery = queryOptions({
   queryKey: ["proposal-approvals"],

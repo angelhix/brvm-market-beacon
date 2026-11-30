@@ -33,6 +33,7 @@ const TX_KEY = "kora-demo-transactions";
 const PORTFOLIO_KEY = "kora-demo-portfolios";
 const MEMBER_KEY = "kora-demo-members";
 const PROPOSAL_KEY = "kora-demo-proposals";
+const INVITATION_KEY = "kora-demo-invitations";
 const now = "2026-01-01T09:00:00.000Z";
 
 export const demoSeed: DemoTransaction[] = [

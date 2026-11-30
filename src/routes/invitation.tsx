@@ -7,7 +7,7 @@ import { membersQuery, portfoliosQuery } from "@/hooks/use-portfolios";
 
 export const Route = createFileRoute("/invitation")({
   ssr: false,
-  validateSearch: (search: Record<string, unknown>) => ({ token: typeof search.token === "string" ? search.token : "" }),
+  validateSearch: (search: Record<string, unknown>) => typeof search["token"] === "string" ? { token: search["token"] } : {},
   head: () => ({ meta: [
     { title: "Invitation à un portefeuille — Kora Bourse" },
     { name: "description", content: "Accepte une invitation à gérer un portefeuille BRVM partagé." },

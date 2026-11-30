@@ -6,7 +6,7 @@ import { acceptDemoInvitation } from "@/lib/demo";
 import { demoMembersQuery } from "@/hooks/use-portfolios";
 
 export const Route = createFileRoute("/demo/invitation")({
-  validateSearch: (search: Record<string, unknown>) => ({ token: typeof search.token === "string" ? search.token : "" }),
+  validateSearch: (search: Record<string, unknown>) => typeof search["token"] === "string" ? { token: search["token"] } : {},
   head: () => ({ meta: [
     { title: "Démo d’invitation — Kora Bourse" },
     { name: "description", content: "Teste l’acceptation locale d’une invitation fictive." },
