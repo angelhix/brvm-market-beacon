@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -19,11 +19,14 @@ export const Route = createFileRoute("/invitation")({
 });
 
 function InvitationPage() {
-  const { token } = Route.useSearch();
+  const { token = "" } = Route.useSearch();
   const qc = useQueryClient();
   const [state, setState] = useState<"loading" | "auth" | "success" | "error">("loading");
   const [message, setMessage] = useState("Vérification de l’invitation…");
+  const attemptedToken = useRef<string | null>(null);
   useEffect(() => {
+    if (attemptedToken.current === token) return;
+    attemptedToken.current = token;
     let active = true;
     async function accept() {
       if (!token) { if (active) { setState("error"); setMessage("Le lien ne contient aucune invitation."); } return; }

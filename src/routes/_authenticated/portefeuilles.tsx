@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/hooks/demo-context";
 import { demoMembersQuery, demoPortfoliosQuery, membersQuery, portfoliosQuery, useCurrentUserId, usePortfolios } from "@/hooks/use-portfolios";
-import { addDemoMember, createDemoPortfolio } from "@/lib/demo";
+import { createDemoInvitation, createDemoPortfolio } from "@/lib/demo";
 
 export const Route = createFileRoute("/_authenticated/portefeuilles")({
   head: () => ({ meta: [
@@ -27,7 +27,8 @@ export function Portfolios() {
   const { portfolios, selectedPortfolio, selectedPortfolioId, selectPortfolio } = usePortfolios();
   const allMembers = useSuspenseQuery(demo ? demoMembersQuery : membersQuery).data;
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [invitationLink, setInvitationLink] = useState<string | null>(null);
+  const [creatingInvitation, setCreatingInvitation] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,18 +51,33 @@ export function Portfolios() {
       await refresh();
     } catch (e) { setError(e instanceof Error ? e.message : "Création impossible."); }
   }
-  async function invite(e: React.FormEvent) {
-    e.preventDefault(); if (!selectedPortfolioId) return;
-    setError(null); setMessage(null);
+  async function generateInvitation() {
+    if (!selectedPortfolioId) return;
+    setError(null); setMessage(null); setCreatingInvitation(true);
     try {
-      if (demo) addDemoMember(selectedPortfolioId, email);
+      let token: string;
+      if (demo) token = createDemoInvitation(selectedPortfolioId).token;
       else {
-        const { error: rpcError } = await supabase.rpc("add_portfolio_member", { _portfolio_id: selectedPortfolioId, _email: email });
+        const { data, error: rpcError } = await supabase.rpc("create_portfolio_invitation", { _portfolio_id: selectedPortfolioId });
         if (rpcError) throw rpcError;
+        token = data.token;
       }
-      setEmail(""); setMessage("Gestionnaire ajouté. Il pourra proposer et valider des achats.");
-      await refresh();
-    } catch (e) { setError(e instanceof Error ? e.message : "Ajout impossible."); }
+      const path = demo ? "/demo/invitation" : "/invitation";
+      setInvitationLink(`${window.location.origin}${path}?token=${encodeURIComponent(token)}`);
+      setMessage("Lien créé. Partage-le avec la personne qui doit gérer ce portefeuille.");
+    } catch (e) { setError(e instanceof Error ? e.message : "Le lien n’a pas pu être créé."); }
+    finally { setCreatingInvitation(false); }
+  }
+  async function copyInvitation() {
+    if (!invitationLink) return;
+    setError(null);
+    try {
+      await navigator.clipboard.writeText(invitationLink);
+      setMessage("Lien copié. Il est valable 7 jours et utilisable une seule fois.");
+    } catch { setError("La copie automatique a échoué. Sélectionne le lien pour le copier."); }
+  }
+  function choosePortfolio(id: string) {
+    selectPortfolio(id); setInvitationLink(null); setMessage(null); setError(null);
   }
 
   const members = allMembers.filter((m) => m.portfolio_id === selectedPortfolioId);
@@ -76,7 +92,7 @@ export function Portfolios() {
       {message && <p className="rounded-xl bg-muted px-4 py-3 text-sm text-gain">{message}</p>}
       {error && <p role="alert" className="rounded-xl bg-muted px-4 py-3 text-sm text-destructive">{error}</p>}
       <div className="grid gap-4 md:grid-cols-2">
-        {portfolios.map((p) => <button key={p.id} onClick={() => selectPortfolio(p.id)} className={`rounded-2xl border bg-card p-5 text-left ${p.id === selectedPortfolioId ? "border-primary" : "border-border"}`}>
+        {portfolios.map((p) => <button key={p.id} onClick={() => choosePortfolio(p.id)} className={`rounded-2xl border bg-card p-5 text-left ${p.id === selectedPortfolioId ? "border-primary" : "border-border"}`}>
           <span className="font-display text-xl font-semibold">{p.name}</span>
           <span className="mt-2 block text-sm text-muted-foreground">{allMembers.filter((m) => m.portfolio_id === p.id).length} gestionnaire(s){p.id === selectedPortfolioId ? " · Actif" : ""}</span>
         </button>)}
@@ -86,11 +102,14 @@ export function Portfolios() {
         <ul className="mt-5 space-y-3">{members.map((m) => <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted px-4 py-3 text-sm">
           <span>{m.email}{m.user_id === currentUserId ? " (toi)" : ""}</span><span className="text-muted-foreground">{m.role === "owner" ? "Créateur" : "Gestionnaire"}</span>
         </li>)}</ul>
-        {isOwner ? <form onSubmit={invite} className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="gestionnaire@exemple.com" aria-label="E-mail du gestionnaire" className={`${field} flex-1`} />
-          <Button type="submit">Ajouter le gestionnaire</Button>
-        </form> : <p className="mt-5 text-sm text-muted-foreground">Seul le créateur du portefeuille peut ajouter des gestionnaires.</p>}
-        <p className="mt-3 text-xs text-muted-foreground">La personne doit déjà avoir un compte avec cette adresse e-mail. Chaque nouveau membre devra aussi valider les propositions en attente.</p>
+        {isOwner ? <div className="mt-6 space-y-4">
+          <Button type="button" onClick={generateInvitation} disabled={creatingInvitation}>{creatingInvitation ? "Création du lien…" : "Générer un lien d’invitation"}</Button>
+          {invitationLink && <div className="flex flex-col gap-3 sm:flex-row">
+            <input readOnly value={invitationLink} onFocus={(e) => e.currentTarget.select()} aria-label="Lien d’invitation" className={`${field} flex-1`} />
+            <Button type="button" variant="outline" onClick={copyInvitation}>Copier le lien</Button>
+          </div>}
+        </div> : <p className="mt-5 text-sm text-muted-foreground">Seul le créateur du portefeuille peut générer un lien d’invitation.</p>}
+        <p className="mt-3 text-xs text-muted-foreground">Le lien est valable 7 jours et utilisable une seule fois. Chaque nouveau membre devra aussi valider les propositions en attente.</p>
       </section>}
     </div>
   );

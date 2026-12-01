@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { acceptDemoInvitation } from "@/lib/demo";
@@ -18,11 +18,14 @@ export const Route = createFileRoute("/demo/invitation")({
 });
 
 function DemoInvitation() {
-  const { token } = Route.useSearch();
+  const { token = "" } = Route.useSearch();
   const qc = useQueryClient();
   const [message, setMessage] = useState("Acceptation de l’invitation fictive…");
   const [accepted, setAccepted] = useState(false);
+  const attemptedToken = useRef<string | null>(null);
   useEffect(() => {
+    if (attemptedToken.current === token) return;
+    attemptedToken.current = token;
     try {
       acceptDemoInvitation(token);
       setMessage("Un gestionnaire fictif a rejoint ce portefeuille dans ce navigateur.");

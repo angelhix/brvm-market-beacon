@@ -95,6 +95,31 @@ export function addDemoMember(portfolioId: string, email: string) {
   writeStored(MEMBER_KEY, [...members, member]);
   return member;
 }
+export function createDemoInvitation(portfolioId: string) {
+  const portfolio = readDemoPortfolios().find((p) => p.id === portfolioId);
+  if (!portfolio) throw new Error("Portefeuille introuvable");
+  if (portfolio.created_by !== DEMO_USER_ID) throw new Error("Seul le créateur peut générer un lien d’invitation");
+  const invitation: DemoInvitation = {
+    token: crypto.randomUUID(),
+    portfolio_id: portfolioId,
+    expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    accepted_at: null,
+  };
+  writeStored(INVITATION_KEY, [...readStored<DemoInvitation>(INVITATION_KEY, []), invitation]);
+  return invitation;
+}
+export function acceptDemoInvitation(token: string) {
+  if (!token) throw new Error("Le lien ne contient aucune invitation");
+  const invitations = readStored<DemoInvitation>(INVITATION_KEY, []);
+  const invitation = invitations.find((item) => item.token === token);
+  if (!invitation) throw new Error("Ce lien d’invitation est invalide");
+  if (invitation.accepted_at) throw new Error("Ce lien d’invitation a déjà été utilisé");
+  if (Date.parse(invitation.expires_at) <= Date.now()) throw new Error("Ce lien d’invitation a expiré");
+  const member = addDemoMember(invitation.portfolio_id, `invite-${token.slice(0, 8)}@demo.local`);
+  const acceptedAt = new Date().toISOString();
+  writeStored(INVITATION_KEY, invitations.map((item) => item.token === token ? { ...item, accepted_at: acceptedAt } : item));
+  return member;
+}
 export function createDemoPurchaseProposal(input: Omit<DemoProposal, "id" | "proposed_by" | "status" | "created_at" | "executed_at" | "approvals">) {
   const proposal: DemoProposal = { ...input, id: crypto.randomUUID(), proposed_by: DEMO_USER_ID, status: "pending", created_at: new Date().toISOString(), executed_at: null, approvals: [] };
   writeStored(PROPOSAL_KEY, [...readDemoProposals(), proposal]);
