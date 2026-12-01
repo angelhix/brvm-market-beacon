@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Public demo routes reuse portfolio views with a dedicated query cache and browser-only transaction storage; never bypass the protected account gate or write demo data to Cloud.
+- Account invitation acceptance requires an explicit action; loading a page must not consume a single-use invitation.
